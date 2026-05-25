@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>От и До | Ремонт ванных и туалетов ПВХ панелями</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #ffffff; color: #1c2a36; line-height: 1.5; scroll-behavior: smooth; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        :root { --primary: #0077b6; --primary-dark: #023e8a; --accent: #f4a261; --light-bg: #f8fafc; --gray-border: #e2e8f0; --text-dark: #0f172a; --text-muted: #334155; }
+        h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
+        h1 { font-size: 3.3rem; line-height: 1.2; }
+        h2 { font-size: 2.2rem; margin-bottom: 16px; }
+        .section-title { text-align: center; margin-bottom: 48px; }
+        .section-title span { display: inline-block; background: rgba(0, 119, 182, 0.08); color: var(--primary); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 6px 20px; border-radius: 40px; margin-bottom: 12px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 32px; border-radius: 60px; font-weight: 600; font-size: 1rem; transition: all 0.25s ease; border: none; cursor: pointer; text-decoration: none; }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 8px 18px -6px rgba(0,119,182,0.4); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-3px); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-avito { background: #06A561; color: white; border-radius: 60px; padding: 10px 18px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; transition: 0.2s; margin-top: 8px; }
+        .btn-avito:hover { background: #05804d; transform: translateY(-2px); }
+        .header { background: white; border-bottom: 1px solid var(--gray-border); padding: 14px 0; position: sticky; top: 0; z-index: 110; backdrop-filter: blur(10px); background-color: rgba(255,255,255,0.96); }
+        .header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-size: 2rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+        .logo-sub { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); display: block; margin-top: 2px; }
+        .header-contacts a { text-decoration: none; font-weight: 500; color: var(--text-dark); display: inline-flex; align-items: center; gap: 8px; transition: color 0.2s; }
+        .header-contacts a i { color: var(--primary); }
+        .header-contacts a:hover { color: var(--primary); }
+        .hero { padding: 60px 0 70px; background: linear-gradient(125deg, #ffffff 0%, #f0f9ff 100%); }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .hero-badge { background: #eef2ff; display: inline-block; padding: 6px 16px; border-radius: 40px; font-weight: 600; color: var(--primary); font-size: 0.85rem; }
+        .hero-content p { font-size: 1.2rem; color: var(--text-muted); margin: 24px 0 28px; max-width: 90%; }
+        .hero-stats { display: flex; gap: 28px; margin: 24px 0 20px; }
+        .hero-stats div { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+        .hero-stats i { color: var(--accent); font-size: 1.4rem; }
+        .hero-icon { text-align: center; background: linear-gradient(145deg, #e9f2f9, #ffffff); border-radius: 48px; padding: 30px; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1); }
+        .hero-icon i { font-size: 8rem; color: var(--primary); }
+        .hero-icon p { margin-top: 16px; font-size: 0.9rem; color: var(--text-muted); }
+        @media (max-width: 800px) { h1 { font-size: 2.4rem; } .hero-grid { grid-template-columns: 1fr; text-align: center; } .hero-content p { max-width: 100%; } .hero-stats { justify-content: center; } .hero-icon i { font-size: 5rem; } }
+        .features { padding: 70px 0; background: white; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
+        .feature-card { background: var(--light-bg); border-radius: 28px; padding: 30px 20px; text-align: center; transition: 0.2s; border: 1px solid transparent; }
+        .feature-card i { font-size: 2.8rem; color: var(--primary); margin-bottom: 20px; }
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 12px; }
+        .feature-card p { color: var(--text-muted); }
+        .portfolio { background: var(--light-bg); padding: 70px 0; }
+        .port-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .port-item { background: white; border-radius: 28px; padding: 30px 20px; text-align: center; transition: 0.2s; box-shadow: 0 8px 18px rgba(0,0,0,0.03); }
+        .port-item i { font-size: 4rem; color: var(--primary); margin-bottom: 16px; }
+        .port-item p { font-weight: 600; margin-bottom: 16px; }
+        .pricing { padding: 70px 0; background: white; }
+        .price-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; }
+        .price-card { background: var(--light-bg); border-radius: 32px; padding: 36px 28px; flex: 1 1 280px; text-align: center; border: 1px solid var(--gray-border); }
+        .price-card.popular { border-top: 6px solid var(--accent); background: white; transform: scale(1.02); box-shadow: 0 25px 35px -12px rgba(0,0,0,0.1); }
+        .price-card h3 { font-size: 1.8rem; margin-bottom: 16px; }
+        .price { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 20px 0; }
+        .price small { font-size: 0.9rem; font-weight: 400; }
+        .price-card ul { list-style: none; margin: 24px 0; }
+        .price-card li { margin: 12px 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .price-card li i { color: var(--primary); }
+        .steps { background: var(--light-bg); padding: 70px 0; }
+        .steps-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+        .step { flex: 1; min-width: 180px; text-align: center; }
+        .step-number { width: 64px; height: 64px; background: var(--primary); color: white; font-size: 1.8rem; font-weight: 800; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        .contact-block { padding: 70px 0; background: white; }
+        .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; background: var(--light-bg); border-radius: 48px; padding: 48px; }
+        .contact-line { display: flex; align-items: center; margin: 28px 0; }
+        .contact-line i { width: 48px; height: 48px; background: white; border-radius: 30px; display: inline-flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.4rem; margin-right: 18px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 18px 20px; border-radius: 48px; border: 1px solid var(--gray-border); background: white; font-family: inherit; margin-bottom: 18px; }
+        footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 32px 0; }
+        @media (max-width: 750px) { .port-grid, .contact-wrap { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">От и До<span class="logo-sub">облицовка ПВХ панелями любых помещений</span></div>
+            <div class="header-contacts"><a href="tel:+79206177767"><i class="fas fa-phone-alt"></i> +7 (920) 617-77-67</a></div>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">Ремонт под ключ за 10 дней</div>
+                    <h1>Ремонт ванных комнат<br>и туалетов ПВХ панелями</h1>
+                    <p>Влагостойкие, стильные и практичные решения. Без грязи, без лишних затрат. Гарантия 3 года на все работы.</p>
+                    <div class="hero-stats"><div><i class="fas fa-th-large"></i> Бесплатная смета на материал</div><div><i class="fas fa-clock"></i> Сжатые сроки</div><div><i class="fas fa-ruble-sign"></i> Фикс-цена</div></div>
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-calculator"></i> Получить расчёт</a>
+                    <a href="#portfolio" class="btn btn-primary" style="margin-left: 12px;">Наши работы</a>
+                </div>
+                <div class="hero-icon"><i class="fas fa-bath"></i><i class="fas fa-th-large" style="font-size:3rem; margin:0 10px;"></i><i class="fas fa-water"></i><p>ПВХ панели — влагостойкость и стиль</p></div>
+            </div>
+        </section>
+        <section class="features">
+            <div class="container"><div class="section-title"><span>Почему ПВХ панели?</span><h2>Идеальное решение для влажных зон</h2></div>
+            <div class="features-grid">
+                <div class="feature-card"><i class="fas fa-tint"></i><h3>Абсолютная влагостойкость</h3><p>Не боятся конденсата, плесени и перепадов температур.</p></div>
+                <div class="feature-card"><i class="fas fa-broom"></i><h3>Лёгкий уход</h3><p>Гладкая поверхность легко моется, не впитывает грязь.</p></div>
+                <div class="feature-card"><i class="fas fa-hand-sparkles"></i><h3>Монтаж за 48 часов</h3><p>Ремонт без штукатурки и пыли. Чисто и аккуратно.</p></div>
+                <div class="feature-card"><i class="fas fa-palette"></i><h3>Более 100 декоров</h3><p>Под мрамор, плитку, дерево — любой дизайн.</p></div>
+            </div></div>
+        </section>
+        <section class="portfolio" id="portfolio">
+            <div class="container"><div class="section-title"><span>реализованные объекты</span><h2>Примеры облицовки ванных и туалетов</h2></div>
+            <div class="port-grid">
+                <div class="port-item"><i class="fas fa-bath"></i><p>Ванная 1,5 × 1,5 — коллекция Тера</p><a href="https://m.avito.ru/profile/item/3157923262" class="btn-avito" target="_blank"><i class="fab fa-avito"></i> Смотреть фото на Авито</a></div>
+                <div class="port-item"><i class="fas fa-toilet"></i><p>Санузел 2 × 1,6 — под ключ</p><a href="https://m.avito.ru/profile/item/3157923262" class="btn-avito" target="_blank"><i class="fab fa-avito"></i> Смотреть фото на Авито</a></div>
+                <div class="port-item"><i class="fas fa-shower"></i><p>Туалет + ванна — комбинированная отделка</p><a href="https://m.avito.ru/profile/item/3157923262" class="btn-avito" target="_blank"><i class="fab fa-avito"></i> Смотреть фото на Авито</a></div>
+            </div></div>
+        </section>
+        <section class="pricing" id="pricing">
+            <div class="container"><div class="section-title"><span>цены на ремонт</span><h2>Прозрачная стоимость под ключ</h2></div>
+            <div class="price-grid">
+                <div class="price-card"><h3>Лайт</h3><div class="price">от 28 900 ₽<small>/ванная</small></div><ul><li><i class="fas fa-check-circle"></i> Облицовка стен</li><li><i class="fas fa-check-circle"></i> Уголки и бордюры</li><li><i class="fas fa-check-circle"></i> Герметизация швов</li></ul><a href="#contact" class="btn-outline" style="width:100%;">Выбрать</a></div>
+                <div class="price-card popular"><h3>Комбинированный</h3><div class="price">от 42 500 ₽<small>/санузел</small></div><ul><li><i class="fas fa-check-circle"></i> Стены + Пол</li><li><i class="fas fa-check-circle"></i> Стены + Потолок</li></ul><a href="#contact" class="btn-primary" style="width:100%;">Заказать</a></div>
+                <div class="price-card"><h3>Комплексный</h3><div class="price">от 59 900 ₽<small>/под ключ</small></div><ul><li><i class="fas fa-check-circle"></i> Подготовка</li><li><i class="fas fa-check-circle"></i> Облицовка</li><li><i class="fas fa-check-circle"></i> Установка сантехники</li></ul><a href="#contact" class="btn-outline" style="width:100%;">Узнать детали</a></div>
+            </div></div>
+        </section>
+        <section class="steps">
+            <div class="container"><div class="section-title"><span>как мы работаем</span><h2>Процесс от замера до сдачи</h2></div>
+            <div class="steps-container">
+                <div class="step"><div class="step-number">1</div><h3>Заявка</h3><p>Оставляете заявку — связываемся за 20 мин.</p></div>
+                <div class="step"><div class="step-number">2</div><h3>Замер + смета</h3><p>Выезд мастера, подбор панелей.</p></div>
+                <div class="step"><div class="step-number">3</div><h3>Монтаж 1-3 дня</h3><p>Чистый ремонт без грязи.</p></div>
+                <div class="step"><div class="step-number">4</div><h3>Приёмка</h3><p>Подписываем акт — вы получаете идеальную ванную.</p></div>
+            </div></div>
+        </section>
+        <section class="contact-block" id="contact">
+            <div class="container contact-wrap">
+                <div class="contact-info">
+                    <h3>Оставьте заявку</h3>
+                    <p style="margin:16px 0 20px;">Бесплатный выезд на замер и консультация. Рассчитаем стоимость за 30 минут.</p>
+                    <div class="contact-line"><i class="fas fa-map-marker-alt"></i> <span>Нижний Новгород и пригород</span></div>
+                    <div class="contact-line"><i class="fas fa-phone"></i> <span>+7 (920) 617-77-67</span></div>
+                    <div class="contact-line"><i class="fab fa-max"></i> <span><a href="https://max.ru/u/f9LHodD0cOIh-iBx2bPkMjiWbRH2e3L8znZ-k6k83n9AnY7oGBreMPatC68" target="_blank" style="color: var(--primary); text-decoration: none;">MAX</a></span></div>
+                    <div class="contact-line"><i class="fas fa-clock"></i> <span>Ежедневно с 9:00 до 21:00</span></div>
+                    <div class="contact-line"><i class="fas fa-star"></i> <span>Более 100 отремонтированных ванных комнат</span></div>
+                </div>
+                <div class="contact-form">
+                    <form action="https://formspree.io/f/xvgpdnkj" method="POST">
+                        <input type="hidden" name="_subject" value="Новая заявка с сайта От и До">
+                        <div class="form-group"><input type="text" name="name" placeholder="Ваше имя" required></div>
+                        <div class="form-group"><input type="tel" name="phone" placeholder="Телефон *" required></div>
+                        <div class="form-group"><input type="text" name="square" placeholder="Площадь ванной / туалета (примерно)"></div>
+                        <div class="form-group"><textarea name="message" rows="3" placeholder="Пожелания по дизайну или доп. работы"></textarea></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fab fa-max"></i> Отправить заявку в MAX</button>
+                        <p style="font-size:0.75rem; margin-top:16px;">Нажимая кнопку, вы соглашаетесь с политикой обработки данных</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer><div class="container"><p>© 2025 От и До — ремонт ванных комнат и туалетов ПВХ панелями.</p><p style="margin-top:10px;"><a href="#" style="color:#94a3b8;">Политика конфиденциальности</a> | <a href="#" style="color:#94a3b8;">Карта сайта</a></p></div></footer>
+</body>
+</html>
